@@ -1,11 +1,11 @@
 PODS:
-  - Didomi-XCFramework (2.52.1)
+  - Didomi-XCFramework (2.53.1)
   - Google-Mobile-Ads-SDK (11.13.0):
     - GoogleUserMessagingPlatform (>= 1.1)
   - GoogleUserMessagingPlatform (3.1.0)
 
 DEPENDENCIES:
-  - Didomi-XCFramework (= 2.52.1)
+  - Didomi-XCFramework (= 2.53.1)
   - Google-Mobile-Ads-SDK (= 11.13.0)
 
 SPEC REPOS:
@@ -15,10 +15,10 @@ SPEC REPOS:
     - GoogleUserMessagingPlatform
 
 SPEC CHECKSUMS:
-  Didomi-XCFramework: 22051bb7d8ece827579286ad95f13c2ba9e6f97d
+  Didomi-XCFramework: 0b55db875caba0609c9885d563fd04d83bf9b191
   Google-Mobile-Ads-SDK: 14f57f2dc33532a24db288897e26494640810407
   GoogleUserMessagingPlatform: befe603da6501006420c206222acd449bba45a9c
 
-PODFILE CHECKSUM: 207bc9d6383fe70f4be5485151c499656ff67040
+PODFILE CHECKSUM: 7472e84e305f21de3053e58ba1dd7e9e4c76ed3b
 
 COCOAPODS: 1.17.0

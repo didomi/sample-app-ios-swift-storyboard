@@ -19,7 +19,7 @@ jobs:
       continue: ${{ steps.check.outputs.continue }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Check Didomi SDK version
         id: check
@@ -32,7 +32,7 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           token: ${{ secrets.CUSTOM_GITHUB_TOKEN }}
           persist-credentials: false # otherwise, the token used is the GITHUB_TOKEN, instead of your personal token
@@ -45,7 +45,7 @@ jobs:
         run: bash .github/scripts/build_sample_app.sh
 
       - name: Commit & Push changes
-        uses: actions-js/push@master
+        uses: actions-js/push@v1.6
         with:
           author_email: "nicolas.chaix@didomi.io"
           author_name: "Nicolas CHAIX"

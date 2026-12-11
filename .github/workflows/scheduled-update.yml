@@ -41,6 +41,9 @@ jobs:
       - name: Update Didomi SDK
         run: bash .github/scripts/update_didomi_sdk.sh
 
+      - name: Build sample app
+        run: bash .github/scripts/build_sample_app.sh
+
       - name: Commit & Push changes
         uses: actions-js/push@master
         with:

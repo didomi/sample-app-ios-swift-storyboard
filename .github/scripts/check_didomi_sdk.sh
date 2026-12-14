@@ -1,7 +1,7 @@
 #!/bin/bash
 
 #----------------------------------------------------------
-# Check iOS SDK version (latest from cocoapods)
+# Check iOS SDK version (latest tag of the Swift package)
 #----------------------------------------------------------
 
 currentVersion=$(sh .github/scripts/extract_current_ios_sdk_version.sh)

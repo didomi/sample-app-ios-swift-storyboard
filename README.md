@@ -11,6 +11,8 @@ In particular, it shows how to:
 
 This app is also using the Google Mobile Ads SDK as we are taking Google Advertising Products as an example of a commonly used IAB vendor.
 
+The Didomi SDK and the Google Mobile Ads SDK are added using Swift Package Manager: open `Sample App Swift.xcodeproj` and Xcode resolves them.
+
 ## Content
 
 **AppDelegate**

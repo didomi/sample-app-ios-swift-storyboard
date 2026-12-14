@@ -1,7 +1,7 @@
 #!/bin/bash
 
 #----------------------------------------------------------
-# Update iOS SDK version (latest from cocoapods)
+# Update iOS SDK version (latest tag of the Swift package)
 #----------------------------------------------------------
 
 lastVersion=$(sh .github/scripts/query_last_ios_sdk_version.sh)
@@ -12,9 +12,16 @@ fi
 
 echo "iOS SDK last version is $lastVersion"
 
-sed -i~ -e "s|pod 'Didomi-XCFramework', '[0-9]\{1,2\}.[0-9]\{1,2\}.[0-9]\{1,2\}'|pod 'Didomi-XCFramework', '$lastVersion'|g" Podfile || exit 1
+project=$(ls -d *.xcodeproj | head -n1)
 
-# Cleanup backup files
-find . -type f -name '*~' -delete
+# Update the exact version required in the didomi-ios-sdk-spm package reference block
+awk -v version="$lastVersion" '
+  /XCRemoteSwiftPackageReference "didomi-ios-sdk-spm" \*\/ = \{/ { inBlock = 1 }
+  inBlock && /version = / { sub(/version = [^;]*;/, "version = " version ";"); inBlock = 0 }
+  inBlock && /^\t\t};/ { inBlock = 0 }
+  { print }
+' "$project/project.pbxproj" > "$project/project.pbxproj.tmp" || exit 1
+mv "$project/project.pbxproj.tmp" "$project/project.pbxproj"
 
-pod update || exit 1
+# Update Package.resolved
+xcodebuild -resolvePackageDependencies -project "$project" || exit 1
